@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 响应式布局核心标签 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人主页</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        /* 页面背景和基础样式 */
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 导航栏样式 */
+        nav {
+            background-color: #2c3e50;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #34495e;
+            border-radius: 4px;
+        }
+
+        /* 容器样式 */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* 个人简介模块 */
+        .profile {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .profile img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #ecf0f1;
+        }
+
+        .profile-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .profile-info h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .profile-info p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        /* 技能模块 */
+        .skills {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .skills h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 0.5rem;
+        }
+
+        .skill-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-item {
+            padding: 1rem;
+            background-color: #ecf0f1;
+            border-radius: 6px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-item h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        /* 联系方式模块 */
+        .contact {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .contact h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 0.5rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: #3498db;
+        }
+
+        /* 页脚样式 */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        /* 响应式适配 - 手机端 */
+        @media (max-width: 768px) {
+            .profile {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#home"><i class="fas fa-home"></i> 首页</a></li>
+            <li><a href="#profile"><i class="fas fa-user"></i> 关于我</a></li>
+            <li><a href="#skills"><i class="fas fa-laptop-code"></i> 技能</a></li>
+            <li><a href="#contact"><i class="fas fa-envelope"></i> 联系我</a></li>
+        </ul>
+    </nav>
+
+    <!-- 主要内容容器 -->
+    <div class="container">
+        <!-- 个人简介 -->
+        <section id="profile" class="profile">
+            <img src="https://via.placeholder.com/180" alt="个人头像">
+            <div class="profile-info">
+                <h1>赵耀</h1>
+                <p>前端开发工程师 | 5年工作经验</p>
+                <p>专注于用户体验和前端性能优化，擅长HTML/CSS/JavaScript、React、Vue等技术栈，热爱技术分享和开源社区。</p>
+                <p>始终保持学习的心态，追求写出优雅、高效、可维护的代码。</p>
+            </div>
+        </section>
+        <section id="skills" class="skills">
+            <h2>我的技能</h2>
+            <div class="skill-list">
+                <div class="skill-item">
+                    <h3>HTML5</h3>
+                    <p>熟练掌握语义化标签、响应式布局</p>
+                </div>
+                <div class="skill-item">
+                    <h3>CSS3</h3>
+                    <p>精通Flex/Grid、动画、预处理器</p>
+                </div>
+                <div class="skill-item">
+                    <h3>JavaScript</h3>
+                    <p>ES6+、DOM操作、异步编程</p>
+                </div>
+                <div class="skill-item">
+                    <h3>React</h3>
+                    <p>React Hooks、Redux、组件封装</p>
+                </div>
+                <div class="skill-item">
+                    <h3>Vue</h3>
+                    <p>Vue3、Pinia、Vue Router</p>
+                </div>
+                <div class="skill-item">
+                    <h3>工程化</h3>
+                    <p>Webpack、Vite、Git、CI/CD</p>
+                </div>
+            </div>
+        </section>
+        <section id="contact" class="contact">
+            <h2>联系我</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>110-119-120</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>zhaoyao
+                    @example.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-weixin"></i>
+                    <span>zhaoya123456</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-github"></i>
+                    <span>github.com/zhaoyao</span>
+                </div>
+            </div>
+        </section>
+    </div>
+    <footer>
+        <p>&copy; 2026 赵耀的个人主页 | 保留所有权利</p>
+    </footer>
+</body>
+</html>
